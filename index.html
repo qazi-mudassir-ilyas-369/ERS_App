@@ -5,32 +5,60 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Event Registration App</title>
 
+    <!-- PWA Manifest -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#ff6f61">
 
+    <!-- Icon -->
     <link rel="icon" href="icon.png">
 
     <style>
-        html, body {
+        body {
             margin: 0;
-            height: 100%;
-            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f6d365, #fda085);
+            color: #333;
         }
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
+        .container {
+            text-align: center;
+        }
+        .loader {
+            margin-top: 20px;
+            width: 40px;
+            height: 40px;
+            border: 5px solid #fff;
+            border-top: 5px solid #ff6f61;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
+
 <body>
 
-<iframe src="https://bz8rgt8cbizc2ecvs2a5fc.streamlit.app/"></iframe>
+<div class="container">
+    <h2>Opening Event Registration App...</h2>
+    <div class="loader"></div>
+</div>
 
 <script>
-if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('service-worker.js');
-}
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('service-worker.js');
+    }
+
+    // Redirect to Streamlit app
+    setTimeout(function() {
+        window.location.replace("https://bz8rgt8cbizc2ecvs2a5fc.streamlit.app/");
+    }, 1000);
 </script>
 
 </body>
